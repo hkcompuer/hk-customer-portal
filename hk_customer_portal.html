@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK COMPUTER - Customer Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body {
+            background: linear-gradient(160deg, #0b3c91 0%, #1565c0 45%, #e3f2fd 100%);
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #1e293b;
+        }
+        .phone-frame {
+            width: 100%;
+            max-width: 485px;
+            background: #ffffff;
+            border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(11, 60, 145, 0.45);
+            overflow: hidden;
+            border: 4px solid #0d47a1;
+        }
+        .app-header {
+            background: linear-gradient(90deg, #0d47a1, #1976d2);
+            color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .nav-icon-btn {
+            background: rgba(255,255,255,0.16);
+            border: none;
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .header-title { font-size: 16px; font-weight: 700; }
+        .badge-count {
+            background: #ffd54f;
+            color: #0d47a1;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            max-width: 170px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .content { padding: 18px; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .brand-hero {
+            text-align: center;
+            background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+            border: 1.5px solid #bbdefb;
+            border-radius: 18px;
+            padding: 18px 14px;
+            margin-bottom: 16px;
+        }
+        .hk-logo-img {
+            max-width: 165px;
+            max-height: 115px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+            display: block;
+            border-radius: 14px;
+            border: 2px solid #90caf9;
+            background: #050811;
+            padding: 4px;
+        }
+        .brand-name { font-size: 26px; font-weight: 900; color: #0b2545; }
+        .brand-tagline { font-size: 14px; font-style: italic; color: #1565c0; font-weight: 600; margin-top: 2px; }
+        .welcome-heading { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 14px; }
+        .welcome-sub { font-size: 13px; color: #475569; margin-top: 4px; }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+            background: #fff;
+        }
+        .input-row span { font-size: 16px; margin-right: 8px; }
+        .input-row input {
+            border: none;
+            width: 100%;
+            padding: 11px 4px;
+            font-size: 14px;
+            outline: none;
+        }
+        label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+        .field-box { margin-bottom: 12px; }
+        .field-box input, .field-box select, .field-box textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-blue { background: linear-gradient(90deg, #0d47a1, #1976d2); color: #fff; }
+        .btn-green { background: #16a34a; color: #fff; }
+        .btn-light { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; margin-top: 8px; }
+        .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+        .error-box {
+            background: #fef2f2;
+            border: 1.5px solid #f87171;
+            color: #b91c1c;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .error-box.show { display: block; }
+
+        .link-action {
+            display: inline-block;
+            background: none;
+            border: none;
+            color: #1565c0;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+            margin: 4px 0 12px;
+        }
+        .otp-banner {
+            background: #fef9c3;
+            border: 1.5px solid #facc15;
+            color: #713f12;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .otp-banner.show { display: block; }
+
+        .service-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .service-menu-item:hover { border-color: #1976d2; background: #eff6ff; }
+        .menu-left { display: flex; align-items: center; gap: 12px; }
+        .menu-icon {
+            width: 42px; height: 42px; border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: #fff; font-weight: bold;
+        }
+        .ic-blue { background: #1976d2; }
+        .ic-green { background: #16a34a; }
+        .ic-orange { background: #f59e0b; }
+        .ic-purple { background: #7c3aed; }
+        .ic-teal { background: #0d9488; }
+        .ic-indigo { background: #4f46e5; }
+
+        .rule-card {
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .fee-pill {
+            display: inline-block;
+            background: #16a34a;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 6px;
+        }
+        .portal-pill {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #1e3a8a;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 6px;
+            margin-left: 4px;
+        }
+        .pdf-link-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background: #0b3c91;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .pdf-link-btn:hover { background: #1565c0; }
+
+        .pf-auth-box {
+            background: #f5f3ff;
+            border: 1.5px solid #c4b5fd;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .pf-auth-box.show { display: block; }
+        .pf-auth-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #5b21b6;
+            margin-bottom: 8px;
+        }
+        .copy-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .vault-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        .vault-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0b2545;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .doc-slot {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+        .doc-slot-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .doc-status {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .doc-status.saved {
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: 800;
+        }
+
+        .summary-box {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .qr-area {
+            text-align: center;
+            border: 2px solid #1976d2;
+            border-radius: 16px;
+            padding: 16px;
+            background: #f8fafc;
+        }
+        .amount-highlight {
+            font-size: 26px;
+            font-weight: 900;
+            color: #15803d;
+            background: #dcfce7;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 12px;
+            margin: 8px 0;
+        }
+        .qr-box {
+            width: 190px; height: 190px; margin: 10px auto;
+            border: 2px dashed #64748b; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; color: #475569; padding: 10px;
+        }
+        .app-footer {
+            background: #f1f5f9;
+            padding: 10px 14px;
+            font-size: 11px;
+            text-align: center;
+            color: #475569;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="app-header">
+        <div class="header-left">
+            <button type="button" class="nav-icon-btn" id="go-welcome">☰</button>
+            <span class="header-title">HK CUSTOMER PORTAL</span>
+        </div>
+        <span class="badge-count" id="activeUserBadge">Customer Login</span>
+    </div>
+
+    <div class="content">
+        <!-- 1. WELCOME -->
+        <div class="screen active" id="scr-welcome">
+            <div class="brand-hero">
+                <img src="hk-logo.png" alt="HK Computer Logo" class="hk-logo-img" style="display:none;"
+                     onload="this.style.display='block'; document.getElementById('svgHkLogo').style.display='none';"
+                     onerror="this.style.display='none'; document.getElementById('svgHkLogo').style.display='block';">
+                <div id="svgHkLogo" style="width:150px; height:102px; margin:0 auto 10px; border-radius:14px; background:#050811; padding:6px;">
+                    <svg viewBox="0 0 220 140" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="220" height="140" rx="14" fill="#050811"/>
+                        <path d="M32 25 H52 V58 H84 V25 H104 V112 H84 V75 H52 V112 H32 Z" fill="#131c8c"/>
+                        <path d="M114 25 H134 V63 L168 25 H193 L154 67 L195 112 H169 L134 72 V112 H114 Z" fill="#131c8c"/>
+                        <path d="M188 18 C212 42, 214 96, 174 122 C142 142, 108 134, 98 112 C116 125, 148 126, 170 105 C196 80, 196 42, 188 18 Z" fill="#00a8e8"/>
+                    </svg>
+                </div>
+                <div class="brand-name">HK COMPUTER</div>
+                <div class="brand-tagline">Customer Self-Service Portal</div>
+                <div class="welcome-heading">Customer Portal માં સ્વાગત છે</div>
+                <div class="welcome-sub">પર્સનલ ID લોગિન • ડોક્યુમેન્ટ Vault (1-27) • ચાલુ ભરતીઓ • Apply સબમિશન</div>
+            </div>
+            <button type="button" class="btn btn-blue" id="go-login">Customer Login તરફ જાઓ ➔</button>
+        </div>
+
+        <!-- 2. CUSTOMER LOGIN -->
+        <div class="screen" id="scr-login">
+            <div class="brand-hero" style="padding:12px;">
+                <div class="brand-name" style="font-size:22px;">Customer Login</div>
+                <div class="welcome-sub">તમારું સાચું ઈમેલ / મોબાઈલ ID અને પાસવર્ડ દાખલ કરો</div>
+            </div>
+            <div class="error-box" id="loginErrorBox"></div>
+            <form id="loginForm">
+                <div class="field-box">
+                    <label>ઈમેલ (Gmail) અથવા મોબાઈલ નંબર *</label>
+                    <div class="input-row" style="margin-bottom:0;">
+                        <span>✉️</span>
+                        <input type="text" id="loginId" placeholder="example@gmail.com અથવા 10 અંકનો મોબાઈલ" required>
+                    </div>
+                </div>
+                <div class="field-box" style="margin-bottom:4px;">
+                    <label>પાસવર્ડ *</label>
+                    <div class="input-row" style="margin-bottom:0;">
+                        <span>🔒</span>
+                        <input type="password" id="loginPassword" placeholder="પાસવર્ડ દાખલ કરો" required>
+                    </div>
+                </div>
+                <div style="text-align:right;">
+                    <button type="button" class="link-action" id="open-reset-password">પાસવર્ડ ભૂલી ગયા? Reset Password (OTP)</button>
+                </div>
+                <button type="submit" class="btn btn-blue">Login</button>
+            </form>
+            <button type="button" class="btn btn-light" id="login-to-register">👤 Create New Customer Account</button>
+        </div>
+
+        <!-- 2B. RESET PASSWORD -->
+        <div class="screen" id="scr-reset-password">
+            <div class="brand-hero" style="padding:12px;">
+                <div class="brand-name" style="font-size:22px;">Reset Password</div>
+                <div class="welcome-sub">ઈમેલ (Gmail) અને મોબાઈલ બંને પર OTP મોકલી નવો પાસવર્ડ સેટ કરો</div>
+            </div>
+            <form id="resetPassForm">
+                <div class="field-box">
+                    <label>ઈમેલ / Gmail આઈડી *</label>
+                    <input type="email" id="resetEmail" placeholder="example@gmail.com" required>
+                </div>
+                <div class="field-box">
+                    <label>મોબાઈલ નંબર *</label>
+                    <input type="tel" id="resetMobile" maxlength="10" placeholder="10 અંકનો મોબાઈલ નંબર" required>
+                </div>
+                <button type="button" class="btn btn-light" style="margin-top:0; margin-bottom:10px;" id="btnSendBothOtp">
+                    ઈમેલ (Gmail) અને મોબાઈલ બંને પર OTP મોકલો
+                </button>
+                <div class="otp-banner" id="otpInfoBanner"></div>
+                <div class="field-box">
+                    <label>6-અંકનો OTP દાખલ કરો *</label>
+                    <input type="text" id="resetOtpInput" maxlength="6" placeholder="OTP દાખલ કરો" required>
+                </div>
+                <div class="field-box">
+                    <label>નવો પાસવર્ડ *</label>
+                    <input type="password" id="resetNewPass" minlength="4" placeholder="નવો પાસવર્ડ લખો" required>
+                </div>
+                <div class="field-box">
+                    <label>નવો પાસવર્ડ કન્ફર્મ કરો *</label>
+                    <input type="password" id="resetConfirmPass" minlength="4" placeholder="ફરીથી નવો પાસવર્ડ લખો" required>
+                </div>
+                <button type="submit" class="btn btn-green">OTP વેરિફાય અને પાસવર્ડ બદલો ✔</button>
+                <button type="button" class="btn btn-light" id="reset-back-login">⬅ Login પર પાછા જાઓ</button>
+            </form>
+        </div>
+
+        <!-- 3. REGISTER -->
+        <div class="screen" id="scr-register">
+            <div class="brand-hero" style="padding:12px;">
+                <div class="brand-name" style="font-size:22px;">Create Account</div>
+                <div class="welcome-sub">નવું Customer એકાઉન્ટ બનાવો</div>
+            </div>
+            <form id="registerForm">
+                <div class="input-row"><span>👤</span><input type="text" id="regName" placeholder="Name" required></div>
+                <div class="input-row"><span>📞</span><input type="tel" id="regMobile" maxlength="10" placeholder="Mobile Number (10 digits)" required></div>
+                <div class="input-row"><span>✉️</span><input type="email" id="regEmail" placeholder="Gmail ID" required></div>
+                <div class="input-row"><span>🔒</span><input type="password" id="regPassword" minlength="4" placeholder="Create Password" required></div>
+                <button type="submit" class="btn btn-blue">Register</button>
+            </form>
+            <button type="button" class="btn btn-light" id="reg-to-login">Already have an Account? Login Here</button>
+        </div>
+
+        <!-- 4. CUSTOMER SERVICE MENU -->
+        <div class="screen" id="scr-services">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="color:#0b2545;">Customer Menu</h3>
+                <button type="button" class="btn btn-light btn-sm" style="margin-top:0;" id="btnLogoutUser">Logout</button>
+            </div>
+            <div class="service-menu-item" data-grp="jobs">
+                <div class="menu-left">
+                    <div class="menu-icon ic-blue">💼</div>
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">Government Jobs & Exams</div>
+                        <div style="font-size:12px; color:#64748b;">ચાલુ ભરતીઓ, તારીખ, Govt Fee, Form Fee ₹100 અને PDF</div>
+                    </div>
+                </div>
+                <span>❯</span>
+            </div>
+            <div class="service-menu-item" data-grp="welfare">
+                <div class="menu-left">
+                    <div class="menu-icon ic-green">🏛️</div>
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">Government Work & Welfare</div>
+                        <div style="font-size:12px; color:#64748b;">સરકારી કામ અને યોજના Apply (Form Fee ₹100)</div>
+                    </div>
+                </div>
+                <span>❯</span>
+            </div>
+            <div class="service-menu-item" data-grp="pf">
+                <div class="menu-left">
+                    <div class="menu-icon ic-purple">🧾</div>
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">PF & Pension Services</div>
+                        <div style="font-size:12px; color:#64748b;">PF / પેન્શન (UAN & Password)</div>
+                    </div>
+                </div>
+                <span>❯</span>
+            </div>
+            <div class="service-menu-item" data-grp="all">
+                <div class="menu-left">
+                    <div class="menu-icon ic-orange">⚙️</div>
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">All Services</div>
+                        <div style="font-size:12px; color:#64748b;">બધી ચાલુ ભરતીઓ અને સેવાઓ</div>
+                    </div>
+                </div>
+                <span>❯</span>
+            </div>
+            <div class="service-menu-item" id="open-doc-upload-only">
+                <div class="menu-left">
+                    <div class="menu-icon ic-teal">📂</div>
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">ડોક્યુમેન્ટ અપલોડ (પર્સનલ ID મુજબ)</div>
+                        <div style="font-size:12px; color:#64748b;">તમારા ID ના ડોક્યુમેન્ટ્સ (1 થી 27) — અન્ય ID માં નહીં દેખાય</div>
+                    </div>
+                </div>
+                <span>❯</span>
+            </div>
+            <div class="service-menu-item" id="open-separate-profile">
+                <div class="menu-left">
+                    <div class="menu-icon ic-indigo">🪪</div>
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">પ્રોફાઈલ</div>
+                        <div style="font-size:12px; color:#64748b;">નામ, જન્મ તારીખ, મોબાઈલ, ઈમેલ, સરનામું સાચવો</div>
+                    </div>
+                </div>
+                <span>❯</span>
+            </div>
+        </div>
+
+        <!-- SEPARATE PROFILE SCREEN -->
+        <div class="screen" id="scr-profile">
+            <h3 style="margin-bottom:8px; color:#0b2545;">🪪 પ્રોફાઈલ</h3>
+            <div class="rule-card" style="margin-bottom:12px;">
+                અહીં સાચવેલી વિગતો ફોર્મથી બહાર રહેશે અને Apply વખતે આપમેળે વપરાશે.
+            </div>
+            <form id="profileForm">
+                <div class="field-box">
+                    <label>માર્કશીટ પ્રમાણે નામ *</label>
+                    <input type="text" id="pName" placeholder="માર્કશીટ પ્રમાણે નામ" required>
+                </div>
+                <div class="field-box">
+                    <label>જન્મ તારીખ *</label>
+                    <input type="date" id="pDob" required>
+                </div>
+                <div class="field-box">
+                    <label>લિંગ *</label>
+                    <select id="pGender" required>
+                        <option value="">પસંદ કરો</option>
+                        <option value="Male">પુરુષ</option>
+                        <option value="Female">સ્ત્રી</option>
+                        <option value="Other">અન્ય</option>
+                    </select>
+                </div>
+                <div class="field-box">
+                    <label>મોબાઈલ નંબર *</label>
+                    <input type="tel" id="pMobile" maxlength="10" placeholder="10 અંકનો મોબાઈલ નંબર" required>
+                </div>
+                <div class="field-box">
+                    <label>ઈમેલ આઈડી *</label>
+                    <input type="email" id="pEmail" placeholder="example@gmail.com" required>
+                </div>
+                <div class="field-box">
+                    <label>સરનામું</label>
+                    <textarea id="pAddress" rows="2" placeholder="સરનામું"></textarea>
+                </div>
+                <button type="submit" class="btn btn-green">પ્રોફાઈલ સાચવો ✔</button>
+                <button type="button" class="btn btn-light" id="profile-back-menu">⬅ Customer Menu પર પાછા જાઓ</button>
+            </form>
+        </div>
+
+        <!-- DEDICATED PERSONAL DOCUMENT UPLOAD SCREEN -->
+        <div class="screen" id="scr-doc-upload">
+            <h3 style="margin-bottom:8px; color:#0b2545;">📂 ડોક્યુમેન્ટ અપલોડ (1 થી 27)</h3>
+            <div class="rule-card" style="margin-bottom:12px;" id="personalVaultBanner">
+                આ ડોક્યુમેન્ટ્સ ફક્ત તમારા હાલના Login ID માટે જ પર્સનલ છે.
+            </div>
+            <div class="vault-box">
+                <div class="vault-title">
+                    <span>ડોક્યુમેન્ટ લિસ્ટ (1 થી 27)</span>
+                    <span class="badge-count" id="docVaultCountBadge">0 / 27 સાચવેલ</span>
+                </div>
+                <div id="docVaultListStandalone"></div>
+            </div>
+            <button type="button" class="btn btn-blue" id="doc-screen-to-form">Apply ફોર્મમાં આગળ વધો ➔</button>
+            <button type="button" class="btn btn-light" id="doc-screen-back-menu">⬅ Customer Menu પર પાછા જાઓ</button>
+        </div>
+
+        <!-- 5. APPLY FORM -->
+        <div class="screen" id="scr-form">
+            <form id="hkForm">
+                <div class="field-box">
+                    <label>ચાલુ ભરતી / સેવા પસંદ કરો *</label>
+                    <select id="svcSelect"></select>
+                </div>
+                <div class="field-box">
+                    <label>કેટેગરી *</label>
+                    <select id="catSelect">
+                        <option value="General">General / EWS</option>
+                        <option value="SC">SC</option>
+                        <option value="OBC">OBC</option>
+                        <option value="ST">ST</option>
+                    </select>
+                </div>
+
+                <!-- DATES, SEPARATE GOVT FEE, FORM FEE ₹100, ELIGIBILITY & PDF LINK -->
+                <div class="rule-card" id="ruleBox"></div>
+
+                <!-- ONLY FOR PF SERVICES: UAN NUMBER & PASSWORD -->
+                <div class="pf-auth-box" id="pfAuthBox">
+                    <div class="pf-auth-title">🔐 PF લોગિન વિગત (ફક્ત PF સેવા માટે)</div>
+                    <div class="field-box" style="margin-bottom:8px;">
+                        <label>UAN નંબર (12 અંક)</label>
+                        <input type="text" id="cUan" maxlength="12" placeholder="12 અંકનો UAN નંબર">
+                    </div>
+                    <div class="field-box" style="margin-bottom:4px;">
+                        <label>PF પાસવર્ડ</label>
+                        <input type="text" id="cPassword" placeholder="PF પોર્ટલનો પાસવર્ડ">
+                    </div>
+                    <div class="copy-row">
+                        <button type="button" class="btn btn-light btn-sm" style="margin-top:0;" id="btnCopyUan">UAN કોપી કરો</button>
+                        <button type="button" class="btn btn-light btn-sm" style="margin-top:0;" id="btnCopyPass">પાસવર્ડ કોપી કરો</button>
+                    </div>
+                </div>
+
+                <div class="field-box">
+                    <label>Government Fee (₹ — જરૂર મુજબ બદલી શકાય)</label>
+                    <input type="number" id="cGovtFee" min="0" required>
+                </div>
+                <div class="field-box">
+                    <label>Form Fee (₹ — ફિક્સ ₹100)</label>
+                    <input type="number" id="cFormFee" value="100" readonly>
+                </div>
+                <div class="field-box">
+                    <label>કુલ રકમ (Government Fee + Form Fee ₹100)</label>
+                    <input type="number" id="cFee" min="100" readonly required>
+                </div>
+
+                <!-- NOTE AT THE BOTTOM -->
+                <div class="field-box">
+                    <label>નોંધ (કોઈ સુધારો હોય તો અહીં જણાવો — નહીં તો ડોક્યુમેન્ટ અને પ્રોફાઈલ મુજબ જ અપડેટ થશે)</label>
+                    <textarea id="cNote" rows="2" placeholder="કોઈ સુધારો હોય તો લખો..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-green">Apply સબમિટ / પ્રિવ્યૂ ➔</button>
+                <button type="button" class="btn btn-light" id="form-back-services">⬅ પાછા જાઓ</button>
+            </form>
+        </div>
+
+        <!-- 6. PREVIEW (DIRECT SUBMIT WITHOUT PAYMENT OR OPTIONAL PAYMENT) -->
+        <div class="screen" id="scr-preview">
+            <h3 style="margin-bottom:10px; color:#0b2545;">ફોર્મ પ્રિવ્યૂ</h3>
+            <div class="summary-box" id="prevBox"></div>
+            <button type="button" class="btn btn-green" style="margin-top:12px;" id="prev-direct-submit">Apply કન્ફર્મ અને સબમિટ કરો ✔</button>
+            <button type="button" class="btn btn-blue" style="margin-top:8px;" id="prev-to-payment">QR પેમેન્ટ વિગત જુઓ (વૈકલ્પિક)</button>
+            <button type="button" class="btn btn-light" id="prev-to-form">⬅ સુધારો કરો</button>
+        </div>
+
+        <!-- 7. OPTIONAL QR PAYMENT -->
+        <div class="screen" id="scr-payment">
+            <div class="qr-area">
+                <div style="font-weight:900; font-size:17px; color:#0b2545;">HK COMPUTER QR PAYMENT</div>
+                <div style="font-size:13px; color:#475569; margin-top:4px;" id="paySvcTxt"></div>
+                <div style="font-size:12px; color:#334155; margin-top:4px;" id="paySplitTxt"></div>
+                <div class="amount-highlight" id="payAmtTxt">₹100</div>
+                <img src="qr-code.jpg" alt="Payment QR" style="max-width:200px; margin:10px auto; display:none; border-radius:12px; border:2px solid #cbd5e1;"
+                     onload="this.style.display='block'; document.getElementById('qrMiss').style.display='none';"
+                     onerror="this.style.display='none'; document.getElementById('qrMiss').style.display='flex';">
+                <div class="qr-box" id="qrMiss">ફોલ્ડરમાં <strong>qr-code.jpg</strong> મુકશો એટલે QR કોડ અહીં દેખાશે.</div>
+                <div class="field-box" style="text-align:left; margin-top:10px;">
+                    <label>UTR / પેમેન્ટ નોંધ (વૈકલ્પિક)</label>
+                    <input type="text" id="utrBox" placeholder="UTR નંબર અથવા રોકડ/UPI નોંધ">
+                </div>
+            </div>
+            <button type="button" class="btn btn-green" style="margin-top:12px;" id="pay-done">પેમેન્ટ નોંધ સાથે સબમિટ ✔</button>
+            <button type="button" class="btn btn-light" id="pay-back-prev">⬅ પ્રિવ્યૂ પર પાછા જાઓ</button>
+        </div>
+
+        <!-- 8. DONE -->
+        <div class="screen" id="scr-done">
+            <div class="summary-box" id="doneBox"></div>
+            <button type="button" class="btn btn-blue" style="margin-top:12px;" id="done-new">નવું Apply કરો ➕</button>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        <strong>HK COMPUTER</strong> • Customer Portal • શોપ નં ૨૦, મથુરિયાનગર ચોક, રેલ્વે પૂર્વ, કલોલ
+    </div>
+</div>
+
+<script>
+(function() {
+    var FORM_FEE = 100;
+
+    var DOC_SLOTS = [
+        "આધાર કાર્ડ (આગળનો ભાગ)",
+        "આધાર કાર્ડ (પાછળનો ભાગ)",
+        "પાન કાર્ડ",
+        "ચૂંટણી કાર્ડ",
+        "લિવિંગ સર્ટિફિકેટ (LC)",
+        "જાતિનો દાખલો",
+        "નોન-ક્રિમિલેયર સર્ટિફિકેટ",
+        "આવકનો દાખલો",
+        "બેંક પાસબુક",
+        "રેશન કાર્ડ",
+        "જન્મનો દાખલો",
+        "લગ્નનો દાખલો",
+        "ધોરણ ૧૦ માર્કશીટ",
+        "ધોરણ ૧૨ માર્કશીટ",
+        "ગ્રેજ્યુએશન માર્કશીટ",
+        "પોસ્ટ ગ્રેજ્યુએશન માર્કશીટ",
+        "અન્ય માર્કશીટ",
+        "અન્ય માર્કશીટ",
+        "અન્ય માર્કશીટ",
+        "પાસપોર્ટ સાઈઝ ફોટો",
+        "સહી",
+        "અન્ય દસ્તાવેજ",
+        "અન્ય દસ્તાવેજ",
+        "અન્ય દસ્તાવેજ",
+        "અન્ય દસ્તાવેજ",
+        "મરણનો દાખલો",
+        "લાઈટ બિલ"
+    ];
+
+    var USERS_DB_KEY = "HK_CUSTOMER_USERS_DB_V12";
+    var SESSION_KEY = "HK_CUSTOMER_CURRENT_SESSION_V12";
+    var PROFILE_KEY = "HK_CUSTOMER_SEPARATE_PROFILE_V12";
+    var activeOtp = "";
+    var currentUserKey = "";
+
+    function normalizeId(raw) {
+        return (raw || "").trim().toLowerCase();
+    }
+
+    function getUsersDb() {
+        try {
+            var db = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "null");
+            if (!db || typeof db !== "object") db = {};
+            if (!db["9624027408"]) {
+                db["9624027408"] = {
+                    id: "9624027408",
+                    email: "hk@hkcomputer.in",
+                    mobile: "9624027408",
+                    password: "1234"
+                };
+            }
+            if (!db["hk@hkcomputer.in"]) {
+                db["hk@hkcomputer.in"] = {
+                    id: "hk@hkcomputer.in",
+                    email: "hk@hkcomputer.in",
+                    mobile: "9624027408",
+                    password: "1234"
+                };
+            }
+            localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+            return db;
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveUsersDb(db) {
+        try {
+            localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+        } catch (e) {}
+    }
+
+    function getVaultStorageKeyForUser(userKey) {
+        var clean = encodeURIComponent(normalizeId(userKey || "guest"));
+        return "HK_CUSTOMER_PERSONAL_VAULT_V12_" + clean;
+    }
+
+    function getCurrentUserVault() {
+        if (!currentUserKey) return {};
+        try {
+            return JSON.parse(localStorage.getItem(getVaultStorageKeyForUser(currentUserKey)) || "{}") || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveCurrentUserVault(vaultObj) {
+        if (!currentUserKey) return;
+        try {
+            localStorage.setItem(getVaultStorageKeyForUser(currentUserKey), JSON.stringify(vaultObj));
+        } catch (e) {
+            alert("બ્રાઉઝર સ્ટોરેજમાં જગ્યા ઓછી છે, નાની ફાઇલ વાપરો.");
+        }
+    }
+
+    function getSavedDocCount() {
+        var v = getCurrentUserVault();
+        var c = 0;
+        for (var k = 1; k <= DOC_SLOTS.length; k++) {
+            if (v[k] && v[k].fileName) c++;
+        }
+        return c;
+    }
+
+    function updateUserBadge() {
+        var badge = document.getElementById("activeUserBadge");
+        if (!badge) return;
+        if (currentUserKey) {
+            badge.innerText = "ID: " + currentUserKey;
+        } else {
+            badge.innerText = "Customer Login";
+        }
+    }
+
+    function renderStandaloneDocVault() {
+        var wrap = document.getElementById("docVaultListStandalone");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+
+        var banner = document.getElementById("personalVaultBanner");
+        if (banner) {
+            banner.innerHTML =
+                "<strong>પર્સનલ ડોક્યુમેન્ટ Vault:</strong> આ લિસ્ટ ફક્ત <strong>" +
+                (currentUserKey || "હાલના ID") +
+                "</strong> પૂરતું જ મર્યાદિત છે. બીજા કોઈ નંબર કે ઈમેલથી Login કરશો તો આ ડોક્યુમેન્ટ્સ નહીં દેખાય.";
+        }
+
+        var vault = getCurrentUserVault();
+
+        for (var i = 0; i < DOC_SLOTS.length; i++) {
+            var idx = i + 1;
+            var labelText = idx + ". " + DOC_SLOTS[i];
+            var item = vault[idx];
+            var isSaved = Boolean(item && item.fileName);
+
+            var slotDiv = document.createElement("div");
+            slotDiv.className = "doc-slot";
+
+            var headDiv = document.createElement("div");
+            headDiv.className = "doc-slot-head";
+            headDiv.innerHTML =
+                "<span>" + labelText + "</span>" +
+                '<span class="doc-status ' + (isSaved ? "saved" : "") + '">' +
+                (isSaved ? ("સાચવેલ: " + item.fileName) : "અપલોડ બાકી") +
+                "</span>";
+
+            var fileInp = document.createElement("input");
+            fileInp.type = "file";
+            fileInp.accept = "image/*,.pdf";
+            fileInp.style.fontSize = "12px";
+            fileInp.style.padding = "6px";
+            fileInp.setAttribute("data-slot", String(idx));
+
+            fileInp.addEventListener("change", function() {
+                if (!currentUserKey) {
+                    alert("પહેલા સાચા ID અને Password થી Login કરો.");
+                    return;
+                }
+                var sNum = this.getAttribute("data-slot");
+                var f = this.files && this.files[0];
+                if (!f) return;
+                var reader = new FileReader();
+                reader.onload = function(ev) {
+                    var freshVault = getCurrentUserVault();
+                    freshVault[sNum] = {
+                        ownerId: currentUserKey,
+                        slotName: DOC_SLOTS[Number(sNum) - 1],
+                        fileName: f.name,
+                        dataUrl: ev.target.result,
+                        updatedAt: new Date().toLocaleString()
+                    };
+                    saveCurrentUserVault(freshVault);
+                    renderStandaloneDocVault();
+                };
+                reader.readAsDataURL(f);
+            });
+
+            slotDiv.appendChild(headDiv);
+            slotDiv.appendChild(fileInp);
+
+            if (isSaved && item.dataUrl) {
+                var actRow = document.createElement("div");
+                actRow.style.marginTop = "6px";
+                actRow.style.display = "flex";
+                actRow.style.gap = "8px";
+
+                var dlLink = document.createElement("a");
+                dlLink.href = item.dataUrl;
+                dlLink.download = item.fileName;
+                dlLink.className = "btn btn-green btn-sm";
+                dlLink.style.textDecoration = "none";
+                dlLink.innerText = "ડાઉનલોડ";
+
+                var delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn btn-light btn-sm";
+                delBtn.style.marginTop = "0";
+                delBtn.innerText = "દૂર કરો";
+                delBtn.setAttribute("data-slot", String(idx));
+                delBtn.addEventListener("click", function() {
+                    var delKey = this.getAttribute("data-slot");
+                    var freshVault = getCurrentUserVault();
+                    delete freshVault[delKey];
+                    saveCurrentUserVault(freshVault);
+                    renderStandaloneDocVault();
+                });
+
+                actRow.appendChild(dlLink);
+                actRow.appendChild(delBtn);
+                slotDiv.appendChild(actRow);
+            }
+
+            wrap.appendChild(slotDiv);
+        }
+
+        var badge = document.getElementById("docVaultCountBadge");
+        if (badge) {
+            badge.innerText = getSavedDocCount() + " / " + DOC_SLOTS.length + " સાચવેલ";
+        }
+    }
+
+    function getSeparateProfile() {
+        try {
+            return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function loadProfileIntoScreen() {
+        var prof = getSeparateProfile();
+        if (!prof) return;
+        if (prof.name) document.getElementById("pName").value = prof.name;
+        if (prof.dob) document.getElementById("pDob").value = prof.dob;
+        if (prof.gender) document.getElementById("pGender").value = prof.gender;
+        if (prof.mobile) document.getElementById("pMobile").value = prof.mobile;
+        if (prof.email) document.getElementById("pEmail").value = prof.email;
+        if (prof.address) document.getElementById("pAddress").value = prof.address;
+    }
+
+    var SVCS = [
+        {
+            id: "vac_gsssb_cls3",
+            grp: "jobs",
+            name: "[ચાલુ ભરતી] GSSSB વર્ગ-3 ભરતી",
+            site: "OJAS / GSSSB",
+            startDate: "પોર્ટલ જાહેરાત મુજબ",
+            lastDate: "પોર્ટલ અંતિમ તારીખ મુજબ",
+            govtFee: 500,
+            eligible: "લાયકાત અને વયમર્યાદા ધરાવતા ઉમેદવારો (સત્તાવાર PDF મુજબ)",
+            notEligible: "અપૂરતી શૈક્ષણિક લાયકાત અથવા વયમર્યાદા બહારના ઉમેદવારો",
+            pdfUrl: "https://ojas.gujarat.gov.in/"
+        },
+        {
+            id: "vac_ojas_rect",
+            grp: "jobs",
+            name: "[ચાલુ ભરતી] OJAS વિવિધ સરકારી ભરતી",
+            site: "OJAS",
+            startDate: "જાહેરાત મુજબ",
+            lastDate: "જાહેરાત મુજબ",
+            govtFee: 100,
+            eligible: "નિર્ધારિત લાયકાત ધરાવતા અરજદારો",
+            notEligible: "લાયકાત કે ડોક્યુમેન્ટ પૂર્ણ ન હોય તેવા અરજદારો",
+            pdfUrl: "https://ojas.gujarat.gov.in/"
+        },
+        {
+            id: "vac_gpsc_rect",
+            grp: "jobs",
+            name: "[ચાલુ ભરતી] GPSC ભરતી / પરીક્ષા",
+            site: "GPSC / OJAS",
+            startDate: "જાહેરાત મુજબ",
+            lastDate: "જાહેરાત મુજબ",
+            govtFee: 100,
+            eligible: "સ્નાતક / નિર્ધારિત લાયકાત ધરાવતા ઉમેદવારો",
+            notEligible: "નિયત વય/લાયકાત બહારના ઉમેદવારો",
+            pdfUrl: "https://gpsc.gujarat.gov.in/"
+        },
+        {
+            id: "vac_police_rect",
+            grp: "jobs",
+            name: "[ચાલુ ભરતી] પોલીસ / લોકરક્ષક / PSI ભરતી",
+            site: "OJAS",
+            startDate: "જાહેરાત મુજબ",
+            lastDate: "જાહેરાત મુજબ",
+            govtFee: 100,
+            eligible: "શારીરિક માપદંડ અને લાયકાત ધરાવતા ઉમેદવારો",
+            notEligible: "શારીરિક માપદંડ અથવા વયમર્યાદા પૂર્ણ ન કરતા ઉમેદવારો",
+            pdfUrl: "https://ojas.gujarat.gov.in/"
+        },
+        {
+            id: "vac_nigam_rect",
+            grp: "jobs",
+            name: "[ચાલુ ભરતી] વીજ કંપની / નિગમ ભરતી",
+            site: "Gujarat Nigam",
+            startDate: "જાહેરાત મુજબ",
+            lastDate: "જાહેરાત મુજબ",
+            govtFee: 500,
+            eligible: "સંબંધિત ડિગ્રી/ડિપ્લોમા/ITI અને નિયમ મુજબ લાયકાત ધરાવતા",
+            notEligible: "અન્ય અયોગ્ય લાયકાત ધરાવતા અરજદારો",
+            pdfUrl: "https://ojas.gujarat.gov.in/"
+        },
+        {
+            id: "vac_bank_ssc",
+            grp: "jobs",
+            name: "[ચાલુ ભરતી] બેંકિંગ / SSC / રેલવે ભરતી",
+            site: "IBPS / SSC / RRB",
+            startDate: "નોટિફિકેશન મુજબ",
+            lastDate: "નોટિફિકેશન મુજબ",
+            govtFee: 500,
+            eligible: "સંબંધિત નોટિફિકેશન મુજબ લાયકાત ધરાવતા ઉમેદવારો",
+            notEligible: "નોટિફિકેશન શરતો પૂર્ણ ન કરતા ઉમેદવારો",
+            pdfUrl: "https://ssc.gov.in/"
+        },
+        { id: "schlr", grp: "welfare", name: "સ્કોલરશીપ ફોર્મ", site: "Digital Gujarat", startDate: "પોર્ટલ મુજબ", lastDate: "પોર્ટલ મુજબ", govtFee: 0, eligible: "અભ્યાસ કરતા અને આવક/કેટેગરી પાત્રતા ધરાવતા વિદ્યાર્થીઓ", notEligible: "પાત્રતા/આવક મર્યાદા બહારના અરજદારો", pdfUrl: "https://www.digitalgujarat.gov.in/" },
+        { id: "adm_frm", grp: "welfare", name: "એડમિશન ફોર્મ", site: "Admission Portal", startDate: "રાઉન્ડ મુજબ", lastDate: "રાઉન્ડ મુજબ", govtFee: 100, eligible: "સંબંધિત ધોરણ/કોર્સ પાસ કરેલા વિદ્યાર્થીઓ", notEligible: "પાયાની લાયકાત ન ધરાવતા વિદ્યાર્થીઓ", pdfUrl: "https://www.digitalgujarat.gov.in/" },
+        { id: "dbt", grp: "welfare", name: "બેંક DBT લિંક", site: "Bank / NPCI", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "સક્રિય બેંક ખાતું અને આધાર સીડિંગ ધરાવતા ખાતેદારો", notEligible: "બંધ/નિષ્ક્રિય ખાતું ધરાવતા ખાતેદારો", pdfUrl: "https://www.npci.org.in/" },
+        { id: "mameru", grp: "welfare", name: "કુંવરબાઈનું મામેરું", site: "e-Samajkalyan", startDate: "યોજના નિયમ મુજબ", lastDate: "યોજના નિયમ મુજબ", govtFee: 0, eligible: "નિર્ધારિત આવક અને લગ્ન સમયમર્યાદામાં આવતી કન્યાઓ", notEligible: "આવક મર્યાદા કે સમયમર્યાદા બહારના અરજદારો", pdfUrl: "https://esamajkalyan.gujarat.gov.in/" },
+        { id: "harish", grp: "welfare", name: "રાજા હરિશ્ચંદ્ર સહાય", site: "e-Samajkalyan", startDate: "ચાલુ", lastDate: "નિયમ મુજબ", govtFee: 0, eligible: "નિયત સમયમર્યાદામાં અરજી કરતા કુટુંબના સભ્ય", notEligible: "સમયમર્યાદા વીતી ગયેલ કે અપૂર્ણ પુરાવાવાળા", pdfUrl: "https://esamajkalyan.gujarat.gov.in/" },
+        { id: "bus_vik", grp: "welfare", name: "દિવ્યાંગ બસ પાસ", site: "GSRTC", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "દિવ્યાંગતા પ્રમાણપત્ર ધરાવતા નાગરિકો", notEligible: "પ્રમાણપત્ર વિનાના અરજદારો", pdfUrl: "https://gsrtc.in/" },
+        { id: "vik_1000", grp: "welfare", name: "દિવ્યાંગ સહાય (1000 હપ્તો)", site: "e-Samajkalyan", startDate: "યોજના મુજબ", lastDate: "યોજના મુજબ", govtFee: 0, eligible: "પાત્ર દિવ્યાંગ લાભાર્થીઓ", notEligible: "પાત્રતા શરતો બહારના અરજદારો", pdfUrl: "https://esamajkalyan.gujarat.gov.in/" },
+        { id: "garima", grp: "welfare", name: "માનવ ગરિમા યોજના", site: "e-Kutir", startDate: "યોજના મુજબ", lastDate: "યોજના મુજબ", govtFee: 0, eligible: "નિર્ધારિત આવક મર્યાદા અને વ્યવસાયિક ટ્રેડ ધરાવતા", notEligible: "આવક મર્યાદા બહારના અરજદારો", pdfUrl: "https://ekutir.gujarat.gov.in/" },
+        { id: "kalyan", grp: "welfare", name: "માનવ કલ્યાણ યોજના", site: "e-Kutir", startDate: "યોજના મુજબ", lastDate: "યોજના મુજબ", govtFee: 0, eligible: "પાત્રતા અને આવક મર્યાદા ધરાવતા અરજદારો", notEligible: "પાત્રતા બહારના અરજદારો", pdfUrl: "https://ekutir.gujarat.gov.in/" },
+        { id: "pf_adv", grp: "pf", name: "PF એડવાન્સ", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "EPFO સભ્યો", notEligible: "KYC/UAN સમસ્યા ધરાવતા", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pf_kyc", grp: "pf", name: "PF KYC (પાસવર્ડ, બેંક પાસબુક, PAN KYC)", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "UAN ધરાવતા સભ્યો", notEligible: "UAN વિનાના", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pf_nom", grp: "pf", name: "PF નોમિનેશન", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "EPFO સભ્યો", notEligible: "અપૂર્ણ વિગતવાળા", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pf_trf", grp: "pf", name: "PF ટ્રાન્સફર", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "જૂનું અને નવું PF ખાતું ધરાવતા", notEligible: "અમાન્ય UAN વિગતવાળા", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pf_50u", grp: "pf", name: "PF ફાઈનલ ક્લેઈમ (50000 થી ઓછું)", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "સર્વિસ પૂર્ણ થયેલ સભ્યો", notEligible: "નિયત સમયમર્યાદા પહેલાં", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pf_50p", grp: "pf", name: "PF ફાઈનલ ક્લેઈમ (50000 થી વધુ)", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "સર્વિસ પૂર્ણ થયેલ સભ્યો", notEligible: "નિયત સમયમર્યાદા પહેલાં", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pen_clm", grp: "pf", name: "પેન્શન ક્લેઈમ", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "પેન્શન પાત્રતા ધરાવતા સભ્યો", notEligible: "પાત્રતા પૂર્ણ ન હોય તેવા", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pen_str", grp: "pf", name: "પેન્શન શરૂ કરાવવું", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "પેન્શન મંજૂર થયેલ સભ્યો", notEligible: "અપૂર્ણ દસ્તાવેજવાળા", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "pf_cor", grp: "pf", name: "PF સુધારા (નામ, જન્મ તારીખ, અન્ય)", site: "EPFO", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "પુરાવા સાથે UAN સભ્યો", notEligible: "પુરાવા વિનાના", pdfUrl: "https://www.epfindia.gov.in/" },
+        { id: "eshram", grp: "all", name: "ઈ-શ્રમ કાર્ડ", site: "e-Shram", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "અસંગઠિત ક્ષેત્રના કામદારો", notEligible: "EPFO/ESIC કરદાતાઓ", pdfUrl: "https://eshram.gov.in/" },
+        { id: "udyam", grp: "all", name: "ઉદ્યમ રજિસ્ટ્રેશન ફોર્મ", site: "Udyam Portal", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "વ્યવસાય/ઉદ્યોગ સંચાલકો", notEligible: "અપૂર્ણ વિગતવાળા", pdfUrl: "https://udyamregistration.gov.in/" },
+        { id: "abha", grp: "all", name: "આભા (ABHA) કાર્ડ", site: "ABHA", startDate: "ચાલુ", lastDate: "ચાલુ", govtFee: 0, eligible: "તમામ નાગરિકો", notEligible: "અપૂર્ણ ઓળખ વિગતવાળા", pdfUrl: "https://abha.abdm.gov.in/" }
+    ];
+
+    for (var i = SVCS.length + 1; i <= 150; i++) {
+        SVCS.push({
+            id: "s_" + i,
+            grp: "all",
+            name: "સેવા / ભરતી #" + i,
+            site: "HK Computer",
+            startDate: "પોર્ટલ મુજબ",
+            lastDate: "પોર્ટલ મુજબ",
+            govtFee: 0,
+            eligible: "સંબંધિત પોર્ટલ/નોટિફિકેશન મુજબ પાત્રતા ધરાવતા",
+            notEligible: "પાત્રતા બહારના અરજદારો",
+            pdfUrl: "https://www.digitalgujarat.gov.in/"
+        });
+    }
+
+    var curGrp = "all";
+    var curData = {};
+
+    function isPfContext(svcObj) {
+        if (curGrp === "pf") return true;
+        if (!svcObj) return false;
+        if (svcObj.grp === "pf") return true;
+        var n = (svcObj.name || "").toLowerCase();
+        return n.indexOf("pf") !== -1 || n.indexOf("પેન્શન") !== -1 || n.indexOf("pension") !== -1;
+    }
+
+    function syncPfAuthVisibility() {
+        var s = getCurSvc();
+        var box = document.getElementById("pfAuthBox");
+        if (isPfContext(s)) {
+            box.classList.add("show");
+        } else {
+            box.classList.remove("show");
+        }
+    }
+
+    function copyTextValue(inputId, labelName) {
+        var el = document.getElementById(inputId);
+        if (!el || !el.value.trim()) {
+            alert(labelName + " ખાલી છે.");
+            return;
+        }
+        var val = el.value.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function() {
+                alert(labelName + " કોપી થઈ ગયો છે.");
+            }).catch(function() {
+                el.select();
+                document.execCommand("copy");
+                alert(labelName + " કોપી થઈ ગયો છે.");
+            });
+        } else {
+            el.select();
+            document.execCommand("copy");
+            alert(labelName + " કોપી થઈ ગયો છે.");
+        }
+    }
+
+    function showScreen(id) {
+        var all = document.querySelectorAll(".screen");
+        for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+        var t = document.getElementById(id);
+        if (t) t.classList.add("active");
+    }
+
+    function getCurSvc() {
+        var id = document.getElementById("svcSelect").value;
+        for (var i = 0; i < SVCS.length; i++) {
+            if (SVCS[i].id === id) return SVCS[i];
+        }
+        return SVCS[0];
+    }
+
+    function getEffectiveGovtFee(s, cat) {
+        var baseGov = Number(s.govtFee || 0);
+        if (baseGov > 0 && (cat === "SC" || cat === "ST")) {
+            return 0;
+        }
+        return baseGov;
+    }
+
+    function recalculateTotalFromInputs() {
+        var govVal = Number(document.getElementById("cGovtFee").value || 0);
+        if (govVal < 0) govVal = 0;
+        var totalVal = govVal + FORM_FEE;
+        document.getElementById("cFormFee").value = FORM_FEE;
+        document.getElementById("cFee").value = totalVal;
+        return { govFee: govVal, formFee: FORM_FEE, totalFee: totalVal };
+    }
+
+    function fillRules() {
+        var s = getCurSvc();
+        var c = document.getElementById("catSelect").value;
+        var govFee = getEffectiveGovtFee(s, c);
+        document.getElementById("cGovtFee").value = govFee;
+        var fees = recalculateTotalFromInputs();
+
+        document.getElementById("ruleBox").innerHTML =
+            "<strong>" + s.name + " (" + c + ")</strong><br>" +
+            "<div><strong>શરૂ તારીખ:</strong> " + s.startDate + " | <strong>છેલ્લી તારીખ:</strong> " + s.lastDate + "</div>" +
+            "<div><strong>Government Fee:</strong> ₹" + fees.govFee + " | <strong>Form Fee:</strong> ₹" + fees.formFee + " | <strong>કુલ:</strong> ₹" + fees.totalFee + "</div>" +
+            "<div><strong>કોણ ભરી શકે:</strong> " + s.eligible + "</div>" +
+            "<div><strong>કોણ ન ભરી શકે:</strong> " + s.notEligible + "</div>" +
+            '<span class="fee-pill">Form Fee: ₹100 + Govt Fee: ₹' + fees.govFee + "</span>" +
+            '<span class="portal-pill">પોર્ટલ: ' + s.site + "</span><br>" +
+            '<a href="' + s.pdfUrl + '" target="_blank" rel="noopener noreferrer" class="pdf-link-btn">📄 Notification / Official PDF જુઓ ➔</a>';
+        syncPfAuthVisibility();
+    }
+
+    function fillServices() {
+        var sel = document.getElementById("svcSelect");
+        var arr = curGrp === "all" ? SVCS : SVCS.filter(function(x) { return x.grp === curGrp; });
+        if (!arr.length) arr = SVCS;
+        sel.innerHTML = "";
+        for (var i = 0; i < arr.length; i++) {
+            var opt = document.createElement("option");
+            opt.value = arr[i].id;
+            var gov = Number(arr[i].govtFee || 0);
+            opt.text = arr[i].name + " (Govt ₹" + gov + " + Form ₹100)";
+            sel.add(opt);
+        }
+        fillRules();
+    }
+
+    function renderDoneScreen(utrText) {
+        var pfDoneLine = curData.pfActive
+            ? ("<strong>PF UAN / પાસવર્ડ:</strong> " + curData.uan + " / " + curData.password + "<br>")
+            : "";
+        document.getElementById("doneBox").innerHTML =
+            '<div style="font-weight:800; color:#15803d; font-size:15px;">✅ HK COMPUTER - Apply નોંધાઈ ગઈ</div>' +
+            '<div style="margin-top:6px;">' +
+            "<strong>Customer ID:</strong> " + curData.userId + "<br>" +
+            "<strong>સેવા:</strong> " + curData.svc + " (" + curData.cat + ")<br>" +
+            "<strong>તારીખ:</strong> " + curData.startDate + " થી " + curData.lastDate + "<br>" +
+            "<strong>Government Fee:</strong> ₹" + curData.govtFee + "<br>" +
+            "<strong>Form Fee:</strong> ₹" + curData.formFee + "<br>" +
+            pfDoneLine +
+            "<strong>પ્રોફાઈલ:</strong> " + curData.profileName + " (" + curData.profileMobile + ")<br>" +
+            "<strong>" + curData.note + "</strong><br>" +
+            "<strong>કુલ રકમ:</strong> ₹" + curData.fee + "<br>" +
+            "<strong>પેમેન્ટ / UTR નોંધ:</strong> " + utrText +
+            "</div>";
+        showScreen("scr-done");
+    }
+
+    function showLoginError(msg) {
+        var eb = document.getElementById("loginErrorBox");
+        eb.innerText = msg;
+        eb.classList.add("show");
+    }
+
+    function clearLoginError() {
+        var eb = document.getElementById("loginErrorBox");
+        eb.innerText = "";
+        eb.classList.remove("show");
+    }
+
+    document.getElementById("go-welcome").addEventListener("click", function() { showScreen("scr-welcome"); });
+    document.getElementById("go-login").addEventListener("click", function() {
+        clearLoginError();
+        showScreen("scr-login");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        clearLoginError();
+
+        var idVal = normalizeId(document.getElementById("loginId").value);
+        var passVal = document.getElementById("loginPassword").value;
+        var db = getUsersDb();
+        var matchedUser = null;
+
+        for (var key in db) {
+            if (!db.hasOwnProperty(key)) continue;
+            var u = db[key];
+            if (normalizeId(u.email) === idVal || normalizeId(u.mobile) === idVal || normalizeId(u.id) === idVal) {
+                matchedUser = u;
+                break;
+            }
+        }
+
+        if (!matchedUser || matchedUser.password !== passVal) {
+            showLoginError("Incorrect ID or Password! સાચું ઈમેલ/મોબાઈલ ID અને પાસવર્ડ દાખલ કરો.");
+            return;
+        }
+
+        currentUserKey = matchedUser.mobile || matchedUser.email || matchedUser.id;
+        try {
+            sessionStorage.setItem(SESSION_KEY, currentUserKey);
+        } catch (e) {}
+        updateUserBadge();
+        showScreen("scr-services");
+    });
+
+    document.getElementById("btnLogoutUser").addEventListener("click", function() {
+        currentUserKey = "";
+        try {
+            sessionStorage.removeItem(SESSION_KEY);
+        } catch (e) {}
+        document.getElementById("loginPassword").value = "";
+        updateUserBadge();
+        clearLoginError();
+        showScreen("scr-login");
+    });
+
+    document.getElementById("open-reset-password").addEventListener("click", function() {
+        document.getElementById("otpInfoBanner").classList.remove("show");
+        document.getElementById("resetOtpInput").value = "";
+        showScreen("scr-reset-password");
+    });
+
+    document.getElementById("btnSendBothOtp").addEventListener("click", function() {
+        var em = document.getElementById("resetEmail").value.trim();
+        var mo = document.getElementById("resetMobile").value.trim();
+        if (!em || !mo) {
+            alert("ઈમેલ (Gmail) અને મોબાઈલ નંબર બંને દાખલ કરો.");
+            return;
+        }
+        activeOtp = String(Math.floor(100000 + Math.random() * 900000));
+        var banner = document.getElementById("otpInfoBanner");
+        banner.innerHTML =
+            "ઈમેલ (" + em + ") અને મોબાઈલ (" + mo + ") બંને પર OTP મોકલવામાં આવ્યો છે.<br>" +
+            "ડેમો OTP: <span style='font-size:15px; color:#0b3c91;'>" + activeOtp + "</span>";
+        banner.classList.add("show");
+    });
+
+    document.getElementById("resetPassForm").addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        var em = normalizeId(document.getElementById("resetEmail").value);
+        var mo = normalizeId(document.getElementById("resetMobile").value);
+        var enteredOtp = document.getElementById("resetOtpInput").value.trim();
+        var np = document.getElementById("resetNewPass").value;
+        var cp = document.getElementById("resetConfirmPass").value;
+
+        if (!activeOtp) {
+            alert("પહેલા ઈમેલ અને મોબાઈલ પર OTP મોકલો.");
+            return;
+        }
+        if (enteredOtp !== activeOtp) {
+            alert("OTP ખોટો છે. સાચો 6-અંકનો OTP દાખલ કરો.");
+            return;
+        }
+        if (np !== cp) {
+            alert("નવો પાસવર્ડ અને કન્ફર્મ પાસવર્ડ સરખા હોવા જોઈએ.");
+            return;
+        }
+
+        var db = getUsersDb();
+        var primaryKey = mo || em;
+        var userRecord = db[mo] || db[em] || { id: primaryKey, email: em, mobile: mo, password: np };
+        userRecord.email = em;
+        userRecord.mobile = mo;
+        userRecord.password = np;
+        db[mo] = userRecord;
+        db[em] = userRecord;
+        saveUsersDb(db);
+
+        activeOtp = "";
+        clearLoginError();
+        document.getElementById("loginId").value = em || mo;
+        document.getElementById("loginPassword").value = "";
+        alert("પાસવર્ડ સફળતાપૂર્વક રીસેટ થઈ ગયો છે. હવે નવા પાસવર્ડથી Login કરો.");
+        showScreen("scr-login");
+    });
+
+    document.getElementById("reset-back-login").addEventListener("click", function() { showScreen("scr-login"); });
+    document.getElementById("login-to-register").addEventListener("click", function() { showScreen("scr-register"); });
+
+    document.getElementById("registerForm").addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        var em = normalizeId(document.getElementById("regEmail").value);
+        var mo = normalizeId(document.getElementById("regMobile").value);
+        var pw = document.getElementById("regPassword").value;
+        var db = getUsersDb();
+
+        var rec = { id: mo || em, email: em, mobile: mo, password: pw };
+        if (mo) db[mo] = rec;
+        if (em) db[em] = rec;
+        saveUsersDb(db);
+
+        currentUserKey = mo || em;
+        try {
+            sessionStorage.setItem(SESSION_KEY, currentUserKey);
+        } catch (e) {}
+        updateUserBadge();
+        alert("Customer એકાઉન્ટ બની ગયું છે. હવે તમારા ID ના ડોક્યુમેન્ટ્સ અલગ રહેશે.");
+        showScreen("scr-services");
+    });
+    document.getElementById("reg-to-login").addEventListener("click", function() { showScreen("scr-login"); });
+
+    var menuItems = document.querySelectorAll(".service-menu-item[data-grp]");
+    for (var i = 0; i < menuItems.length; i++) {
+        menuItems[i].addEventListener("click", function() {
+            if (!currentUserKey) {
+                showScreen("scr-login");
+                return;
+            }
+            curGrp = this.getAttribute("data-grp") || "all";
+            fillServices();
+            showScreen("scr-form");
+        });
+    }
+
+    document.getElementById("open-doc-upload-only").addEventListener("click", function() {
+        if (!currentUserKey) {
+            showScreen("scr-login");
+            return;
+        }
+        renderStandaloneDocVault();
+        showScreen("scr-doc-upload");
+    });
+    document.getElementById("doc-screen-back-menu").addEventListener("click", function() {
+        showScreen("scr-services");
+    });
+    document.getElementById("doc-screen-to-form").addEventListener("click", function() {
+        curGrp = "all";
+        fillServices();
+        showScreen("scr-form");
+    });
+
+    document.getElementById("open-separate-profile").addEventListener("click", function() {
+        if (!currentUserKey) {
+            showScreen("scr-login");
+            return;
+        }
+        loadProfileIntoScreen();
+        showScreen("scr-profile");
+    });
+    document.getElementById("profile-back-menu").addEventListener("click", function() {
+        showScreen("scr-services");
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", function(ev) {
+        ev.preventDefault();
+        var prof = {
+            name: document.getElementById("pName").value.trim(),
+            dob: document.getElementById("pDob").value,
+            gender: document.getElementById("pGender").value,
+            mobile: document.getElementById("pMobile").value.trim(),
+            email: document.getElementById("pEmail").value.trim(),
+            address: document.getElementById("pAddress").value.trim()
+        };
+        try {
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
+            alert("પ્રોફાઈલ સાચવાઈ ગઈ છે.");
+            showScreen("scr-services");
+        } catch (e) {
+            alert("પ્રોફાઈલ સાચવવામાં મુશ્કેલી આવી.");
+        }
+    });
+
+    document.getElementById("svcSelect").addEventListener("change", fillRules);
+    document.getElementById("catSelect").addEventListener("change", fillRules);
+    document.getElementById("cGovtFee").addEventListener("input", recalculateTotalFromInputs);
+    document.getElementById("btnCopyUan").addEventListener("click", function() { copyTextValue("cUan", "UAN નંબર"); });
+    document.getElementById("btnCopyPass").addEventListener("click", function() { copyTextValue("cPassword", "PF પાસવર્ડ"); });
+    document.getElementById("form-back-services").addEventListener("click", function() { showScreen("scr-services"); });
+
+    document.getElementById("hkForm").addEventListener("submit", function(ev) {
+        ev.preventDefault();
+
+        var s = getCurSvc();
+        var pfActive = isPfContext(s);
+        var c = document.getElementById("catSelect").value;
+        var fees = recalculateTotalFromInputs();
+        var prof = getSeparateProfile() || {};
+        var rawNote = document.getElementById("cNote").value.trim();
+        var noteVal = rawNote ? ("સુધારો / નોંધ: " + rawNote) : "કોઈ સુધારો નથી — ડોક્યુમેન્ટ અને પ્રોફાઈલ મુજબ જ અપડેટ";
+
+        curData = {
+            userId: currentUserKey,
+            svc: s.name,
+            site: s.site,
+            cat: c,
+            startDate: s.startDate,
+            lastDate: s.lastDate,
+            govtFee: fees.govFee,
+            formFee: fees.formFee,
+            pdfUrl: s.pdfUrl,
+            pfActive: pfActive,
+            uan: pfActive ? (document.getElementById("cUan").value.trim() || "નોંધાયેલ નથી") : "",
+            password: pfActive ? (document.getElementById("cPassword").value.trim() || "નોંધાયેલ નથી") : "",
+            profileName: prof.name || "પ્રોફાઈલ મુજબ",
+            profileMobile: prof.mobile || "પ્રોફાઈલ મુજબ",
+            note: noteVal,
+            fee: String(fees.totalFee),
+            uploadedCount: getSavedDocCount()
+        };
+
+        var pfLine = curData.pfActive
+            ? ("<div><strong>PF લોગિન (UAN / પાસવર્ડ):</strong> " + curData.uan + " / " + curData.password + "</div>")
+            : "";
+
+        document.getElementById("prevBox").innerHTML =
+            "<div><strong>Customer ID:</strong> " + curData.userId + "</div>" +
+            "<div><strong>સેવા:</strong> " + curData.svc + " (" + curData.cat + ")</div>" +
+            "<div><strong>શરૂ / છેલ્લી તારીખ:</strong> " + curData.startDate + " થી " + curData.lastDate + "</div>" +
+            "<div><strong>Government Fee:</strong> ₹" + curData.govtFee + " | <strong>Form Fee:</strong> ₹" + curData.formFee + " | <strong>કુલ ફી:</strong> ₹" + curData.fee + "</div>" +
+            pfLine +
+            "<div><strong>પ્રોફાઈલ (નામ / મોબાઈલ):</strong> " + curData.profileName + " / " + curData.profileMobile + "</div>" +
+            "<div><strong>પર્સનલ ડોક્યુમેન્ટ્સ:</strong> " + curData.uploadedCount + " / " + DOC_SLOTS.length + "</div>" +
+            '<div><strong>Notification PDF:</strong> <a href="' + curData.pdfUrl + '" target="_blank" rel="noopener noreferrer">PDF / Portal Link</a></div>' +
+            "<div><strong>" + curData.note + "</strong></div>";
+        showScreen("scr-preview");
+    });
+
+    document.getElementById("prev-direct-submit").addEventListener("click", function() {
+        renderDoneScreen("પેમેન્ટ સ્ટેપ વગર સીધું Apply સબમિટ થયેલ");
+    });
+
+    document.getElementById("prev-to-payment").addEventListener("click", function() {
+        document.getElementById("paySvcTxt").innerText = curData.svc + " (" + curData.cat + ") • " + curData.site;
+        document.getElementById("paySplitTxt").innerText = "Government Fee: ₹" + curData.govtFee + "  |  Form Fee: ₹" + curData.formFee;
+        document.getElementById("payAmtTxt").innerText = "₹" + curData.fee;
+        showScreen("scr-payment");
+    });
+    document.getElementById("prev-to-form").addEventListener("click", function() { showScreen("scr-form"); });
+    document.getElementById("pay-back-prev").addEventListener("click", function() { showScreen("scr-preview"); });
+
+    document.getElementById("pay-done").addEventListener("click", function() {
+        var utr = document.getElementById("utrBox").value || "નોંધાયેલ નથી";
+        renderDoneScreen(utr);
+    });
+
+    document.getElementById("done-new").addEventListener("click", function() {
+        document.getElementById("utrBox").value = "";
+        document.getElementById("cNote").value = "";
+        fillRules();
+        showScreen("scr-form");
+    });
+
+    try {
+        var restoredSession = sessionStorage.getItem(SESSION_KEY) || "";
+        if (restoredSession) {
+            currentUserKey = restoredSession;
+        }
+    } catch (e) {}
+
+    updateUserBadge();
+    renderStandaloneDocVault();
+    loadProfileIntoScreen();
+    fillServices();
+})();
+</script>
+</body>
+</html>
